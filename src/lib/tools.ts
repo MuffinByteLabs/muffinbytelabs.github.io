@@ -74,14 +74,14 @@ export const TOOLS: Tool[] = [
     slug: "pcb-design-cost-calculator",
     path: "/tools/pcb-design-cost-calculator",
     name: "PCB design cost estimator",
-    title: "PCB Design Cost Calculator: Hours, Price & Time | MuffinByteLabs",
+    title: "PCB Design Cost Calculator: Price & Timeline | MuffinByteLabs",
     description:
-      "How much does PCB design cost? Pick the job, the board's size and features, and get a ballpark in hours, dollars and working days, at $30 an hour.",
-    blurb: "A ballpark for your board in hours, dollars and working days, before you ask for a quote.",
+      "How much does PCB design cost? Pick the job, the board's size and features, and get a ballpark price and timeline before you ask for a quote.",
+    blurb: "A ballpark price and timeline for your board, before you ask for a quote.",
     audience: "clients",
     category: "BusinessApplication",
     icon: "gauge",
-    date: "2026-11-19",
+    date: "2026-11-27",
   },
   {
     slug: "pcb-design-brief",
@@ -124,7 +124,7 @@ export const TOOLS_HUB = {
   title: "Free PCB Design Tools & Calculators | MuffinByteLabs",
   description:
     "Free tools for PCB engineers and product teams: an ESP32-S3 pin planner, buck converter and trace width calculators, a design cost estimator, a brief builder and a glossary.",
-  date: "2026-11-19",
+  date: "2026-11-27",
   /** the hub's share card, drawn by scripts/gen-tool-og.cjs */
   image: "/og/tools.png",
 };

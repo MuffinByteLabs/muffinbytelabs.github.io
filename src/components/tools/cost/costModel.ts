@@ -61,7 +61,14 @@ const EXTRA_WEIGHT: Record<ScopeId, number> = { new: 1, layout: 1, fix: 0.5, red
 /** focused hours in a working day, for turning hours into days */
 export const HOURS_PER_DAY = 6;
 
+/** what an hour of design work is priced at inside the estimate. It is
+    never displayed: the page shows dollars and working days, never hours
+    beside dollars, so it states no hourly rate (Ray, 2026-11-27). Change
+    it here and every price on the page follows. */
+const PRICE_PER_HOUR = 30;
+
 export type Estimate = {
+  /** design hours; used for the days, and kept off the page */
   hours: [number, number];
   cost: [number, number];
   days: [number, number];
@@ -73,7 +80,7 @@ export type Estimate = {
 
 const roundTo = (x: number, step: number) => Math.round(x / step) * step;
 
-export function estimate(sel: { scope: ScopeId; size: SizeId; layers: number; extras: ExtraId[]; rate: number }): Estimate {
+export function estimate(sel: { scope: ScopeId; size: SizeId; layers: number; extras: ExtraId[] }): Estimate {
   const [baseLo, baseHi] = HOURS[sel.scope][sel.size];
   const factor = LAYERS.find((l) => l.id === sel.layers)?.factor ?? 1;
   const w = EXTRA_WEIGHT[sel.scope];
@@ -89,7 +96,7 @@ export function estimate(sel: { scope: ScopeId; size: SizeId; layers: number; ex
   hi = Math.max(lo + 1, Math.round(hi));
   return {
     hours: [lo, hi],
-    cost: [Math.max(50, roundTo(lo * sel.rate, 50)), roundTo(hi * sel.rate, 50)],
+    cost: [Math.max(50, roundTo(lo * PRICE_PER_HOUR, 50)), roundTo(hi * PRICE_PER_HOUR, 50)],
     days: [Math.max(1, Math.ceil(lo / HOURS_PER_DAY)), Math.max(1, Math.ceil(hi / HOURS_PER_DAY))],
     turnaround:
       sel.scope === "review"

@@ -1,16 +1,16 @@
 ---
 title: "What a PCB Design Costs, and What Moves the Price"
-seoTitle: "How Much Does PCB Design Cost? Hours and Prices"
+seoTitle: "How Much Does PCB Design Cost? Typical Prices"
 date: "2026-10-04"
 readTime: "6 min read"
 tag: "Planning"
-excerpt: "Typical hours and prices for a small, medium, large and dense board, what four layers and a radio add, and the costs outside the design."
+excerpt: "Typical prices for a small, medium, large and dense board, what four layers and a radio add, and the costs outside the design."
 ---
-Ask what a PCB design costs and the usual answer is "it depends". That's true, and it doesn't help you plan. So here are numbers instead: the hours typical boards take, what that comes to at my rate of $30 an hour, and what pushes a project up or down its range.
+Ask what a PCB design costs and the usual answer is "it depends". That's true, and it doesn't help you plan. So here are numbers instead: what typical boards cost to design, and what pushes a project up or down its range.
 
 These are the same ranges the [design cost estimator](/tools/pcb-design-cost-calculator) uses. They are typical figures for typical boards, not a quote. A real project gets a fixed price in writing once there is a brief.
 
-## Where the hours go
+## Where the time goes
 
 A new board goes through the same stages every time, from idea to factory files:
 
@@ -23,30 +23,30 @@ A new board goes through the same stages every time, from idea to factory files:
 
 Skipping a stage doesn't remove its cost. It moves the cost to the second batch of boards.
 
-## Typical hours and prices
+## Typical prices
 
 These figures are for a new two-layer board, from idea to factory files:
 
-- **Small**, up to about 40 parts: one main chip, a connector or two, simple power. 14 to 28 hours, **$400 to $850**.
-- **Medium**, about 40 to 120 parts: a microcontroller with USB, power and a few sensors. 30 to 55 hours, **$900 to $1,650**.
-- **Large**, about 120 to 250 parts: several power rails, isolated inputs and outputs, many interfaces. 55 to 100 hours, **$1,650 to $3,000**.
-- **Dense**, over 250 parts, fine-pitch or BGA chips, or a very tight outline. 90 to 160 hours, **$2,700 to $4,800**.
+- **Small**, up to about 40 parts: one main chip, a connector or two, simple power. **$400 to $850**.
+- **Medium**, about 40 to 120 parts: a microcontroller with USB, power and a few sensors. **$900 to $1,650**.
+- **Large**, about 120 to 250 parts: several power rails, isolated inputs and outputs, many interfaces. **$1,650 to $3,000**.
+- **Dense**, over 250 parts, fine-pitch or BGA chips, or a very tight outline. **$2,700 to $4,800**.
 
-If the schematic is already finished, layout alone takes about 60 percent of those hours. A design review before you order is a written report on a design that already exists. It runs from $100 to $200 for a small board up to $500 to $800 for a dense one.
+If the schematic is already finished, layout alone costs about 60 percent of that. A design review before you order is a written report on a design that already exists. It runs from $100 to $200 for a small board up to $500 to $800 for a dense one.
 
 ## What adds to it
 
 Four layers add about 10 percent, and six or more add about 25 percent. More layers make routing easier, but the [stack-up](/tools/pcb-glossary#stack-up) has to be planned and the planes checked. Boards that need more layers also tend to carry denser parts.
 
-Some features add hours of their own, whatever the size of the board:
+Some features add to the price whatever the size of the board:
 
-- **USB, Ethernet or other fast signals:** 3 to 6 hours, for the pair routing, the impedance and the return paths.
-- **A radio,** such as Wi-Fi, Bluetooth or LoRa: 4 to 8 hours. That covers the antenna's keep-out zone, its place on the board edge, and the feed line if the antenna is a separate part.
-- **High current or power conversion:** 4 to 8 hours, for copper sizing, the switching loop and heat.
-- **Isolation, mains or high voltage:** 6 to 12 hours, for the barrier and its creepage and clearance distances.
-- **A tight enclosure or a fixed outline:** 3 to 6 hours, for the back-and-forth with the mechanical drawing.
+- **USB, Ethernet or other fast signals:** about $100 to $200, for the pair routing, the impedance and the return paths.
+- **A radio,** such as Wi-Fi, Bluetooth or LoRa: about $100 to $250. That covers the antenna's keep-out zone, its place on the board edge, and the feed line if the antenna is a separate part.
+- **High current or power conversion:** about $100 to $250, for copper sizing, the switching loop and heat.
+- **Isolation, mains or high voltage:** about $200 to $350, for the barrier and its creepage and clearance distances.
+- **A tight enclosure or a fixed outline:** about $100 to $200, for the back-and-forth with the mechanical drawing.
 
-Take an ESP32-S3 board with USB-C and a handful of sensors, on four layers. It is a medium board with fast signals and a radio. That comes to 40 to 75 hours, or **$1,200 to $2,250**.
+Take an ESP32-S3 board with USB-C and a handful of sensors, on four layers. It is a medium board with fast signals and a radio. That comes to **$1,200 to $2,250**.
 
 ## What moves a project within its range
 
@@ -68,7 +68,7 @@ In a hardware budget, the design is often not the biggest line:
 
 ## Fixed price or hourly?
 
-A defined job gets a fixed price. That covers a new board from a clear brief, a layout from a finished schematic, a review or a redraw. You know the number before the work starts, and if it takes longer, that's on me. Open-ended work is fairer by the hour, at $30: exploring options, for example, or chasing a fault whose cause isn't known yet.
+A defined job gets a fixed price. That covers a new board from a clear brief, a layout from a finished schematic, a review or a redraw. You know the number before the work starts, and if it takes longer, that's on me. Open-ended work is fairer by the hour, at a rate agreed before it starts: exploring options, for example, or chasing a fault whose cause isn't known yet.
 
 ## Get a number for your board
 

@@ -9,18 +9,19 @@ import { EXTRAS, LAYERS, SCOPES, SIZES, estimate, type ExtraId, type ScopeId, ty
 
 /* ════════════════════════════════════════════════════════════════════════
    The design cost estimator: what kind of job, how big a board, which of
-   the features that cost time, then a ballpark in hours, dollars and
-   working days. The rate and the address arrive as props from the server
-   page, so this file pulls no site data into the browser.
+   the features that cost time, then a ballpark in dollars and working
+   days. Hours are never shown beside the dollars, so the page states no
+   hourly rate. The address and the booking link arrive as props from the
+   server page, so this file pulls no site data into the browser.
    ════════════════════════════════════════════════════════════════════════ */
 
-export default function CostEstimator({ rate, email, booking }: { rate: number; email: string; booking: string }) {
+export default function CostEstimator({ email, booking }: { email: string; booking: string }) {
   const [scope, setScope] = useState<ScopeId>("new");
   const [size, setSize] = useState<SizeId>("medium");
   const [layers, setLayers] = useState(2);
   const [extras, setExtras] = useState<ExtraId[]>([]);
 
-  const e = useMemo(() => estimate({ scope, size, layers, extras, rate }), [scope, size, layers, extras, rate]);
+  const e = useMemo(() => estimate({ scope, size, layers, extras }), [scope, size, layers, extras]);
   const job = SCOPES.find((s) => s.id === scope)!;
   const board = SIZES.find((s) => s.id === size)!;
   const extraLabels = EXTRAS.filter((x) => extras.includes(x.id)).map((x) => x.label);
@@ -34,7 +35,7 @@ export default function CostEstimator({ rate, email, booking }: { rate: number; 
       `- Board: ${board.label} (${board.note})`,
       `- Layers: ${LAYERS.find((l) => l.id === layers)?.label}`,
       ...(extraLabels.length ? [`- Also: ${extraLabels.join("; ")}`] : []),
-      `- Ballpark: ${e.hours[0]}–${e.hours[1]} hours (${usd(e.cost[0])}–${usd(e.cost[1])})`,
+      `- Ballpark: ${usd(e.cost[0])}–${usd(e.cost[1])}`,
       "",
       "About the project:",
       "",
@@ -71,7 +72,7 @@ export default function CostEstimator({ rate, email, booking }: { rate: number; 
       </div>
 
       <div className="card card-static tl-panel tl-out tl-sticky" aria-live="polite">
-        <Stat accent label="Ballpark" value={`${usd(e.cost[0])}–${usd(e.cost[1])}`} note={`${e.hours[0]}–${e.hours[1]} hours at $${rate} an hour`} />
+        <Stat accent label="Ballpark" value={`${usd(e.cost[0])}–${usd(e.cost[1])}`} note="for the design work; the boards themselves are billed by the factory" />
         <div className="tl-rows">
           {/* a review or a debug job has its own published turnaround, which
               is calendar time; showing work-days beside it would read as a

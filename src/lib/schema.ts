@@ -2,7 +2,7 @@
    JSON-LD — the machine-readable version of who this is and what he does.
 
    Search engines and AI assistants will not infer "freelance PCB designer,
-   $30 an hour, hire him here" from prose alone, and for a one-person
+   fixed quotes, hire him here" from prose alone, and for a one-person
    practice that inference is the whole point of being indexed at all.
    Everything below is a fact stated elsewhere on the site, and the text it
    repeats (services, answers) is read from the same data the pages render,
@@ -10,8 +10,9 @@
 
    Deliberately absent: aggregateRating, postal address, telephone.
    Structured data is a claim made to a search engine in a format built for
-   trust; inventing any of those is worse than omitting them. The price is
-   the hourly rate the site itself states.
+   trust; inventing any of those is worse than omitting them. No price
+   either: the site states no hourly rate (Ray, 2026-11-27), and every job
+   is quoted on its own.
 
    Pages other than the homepage carry minimal inline author and publisher
    nodes rather than bare @id references: search engines parse each page's
@@ -20,7 +21,7 @@
    missing author.name.
    ════════════════════════════════════════════════════════════════════════ */
 
-import { FAQ, HOURLY_RATE, HOURLY_RATE_USD, SERVICES, UPWORK_URL } from "@/components/pcb/pcbData";
+import { FAQ, SERVICES, UPWORK_URL } from "@/components/pcb/pcbData";
 import { PAGE_DATES } from "@/lib/pageDates";
 
 export const SITE = "https://muffinbytelabs.com";
@@ -32,7 +33,7 @@ export const BOARD_REPO = "https://github.com/MuffinByteLabs/esp32s3-plant-monit
     by the WebPage node below. The title leads with the name and the job, the
     two things people search for; the description fits in a results snippet. */
 export const HOME_TITLE = "Ray Malik — Freelance PCB Design Engineer | MuffinByteLabs";
-export const HOME_DESCRIPTION = `Freelance PCB design engineer for ESP32 and STM32 boards: schematic, 2- and 4-layer layout, fab-ready files and design reviews. ${HOURLY_RATE}/hour or a fixed quote in 24 h.`;
+export const HOME_DESCRIPTION = `Freelance PCB design engineer for ESP32 and STM32 boards: schematic, 2- and 4-layer layout, fab-ready files and design reviews. Fixed quotes in 24 hours.`;
 
 const PERSON_ID = `${SITE}/#ray`;
 const SERVICE_ID = `${SITE}/#practice`;
@@ -128,7 +129,6 @@ export const homeSchema = {
       description:
         "Freelance PCB design: schematic capture, 2- and 4-layer layout, and a manufacturing package any fab can build from — Gerbers, drill, BOM with real part numbers, pick-and-place, and DRC/ERC-clean proof. Pre-fab design reviews of existing boards.",
       areaServed: "Worldwide",
-      priceRange: `${HOURLY_RATE} per hour`,
       knowsAbout: KNOWS_ABOUT,
       serviceType: [
         "PCB design",
@@ -139,18 +139,6 @@ export const homeSchema = {
         "PCB debug and bring-up",
         "Manufacturing package preparation",
       ],
-      makesOffer: {
-        "@type": "Offer",
-        name: "PCB design engineering by the hour",
-        description: "Open-ended work by the hour. A defined job gets a fixed price in writing within 24 hours.",
-        priceSpecification: {
-          "@type": "UnitPriceSpecification",
-          price: HOURLY_RATE_USD,
-          priceCurrency: "USD",
-          unitCode: "HUR",
-          unitText: "hour",
-        },
-      },
       hasOfferCatalog: {
         "@type": "OfferCatalog",
         name: "PCB design services",

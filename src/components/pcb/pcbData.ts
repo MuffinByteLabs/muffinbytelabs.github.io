@@ -46,9 +46,10 @@ export const CONTACT_MAILTO = `mailto:${CONTACT_EMAIL}?subject=${encodeURICompon
   ].join("\n")
 )}`;
 
-/* ---- Rate and where else to hire — declared once ---------------------- */
-export const HOURLY_RATE_USD = 30;
-export const HOURLY_RATE = `$${HOURLY_RATE_USD}`;
+/* ---- Where else to hire — declared once ---------------------------------
+   No hourly rate is shown anywhere on the site (Ray, 2026-11-27): a
+   defined job gets a fixed price, and open-ended work is billed by the
+   hour at a rate agreed up front. */
 export const UPWORK_URL = "https://www.upwork.com/freelancers/raymalik";
 /** a 15-minute video call, booked on Ray's own Cal.com page */
 export const BOOKING_URL = "https://cal.com/raymalik/15min";
@@ -477,7 +478,7 @@ export const PROJECT_STEPS: Step[] = [
   {
     num: "02",
     title: "Fixed quote within 24 hours",
-    body: `A fixed price for a defined job, or ${HOURLY_RATE} an hour for open-ended work. Scope and timeline in writing, the money-back guarantee in the contract, NDA first if you need one.`,
+    body: "A fixed price for a defined job; open-ended work by the hour, at a rate agreed up front. Scope and timeline in writing, the money-back guarantee in the contract, NDA first if you need one.",
   },
   {
     num: "03",
@@ -518,7 +519,7 @@ export const FAQ: FaqItem[] = [
   },
   {
     q: "How much does PCB design cost?",
-    a: `${HOURLY_RATE} an hour for open-ended work. A defined job, such as a new board, a design review or a redraw, gets a fixed price in writing within 24 hours of your brief, with a money-back guarantee in the contract.`,
+    a: "A defined job, such as a new board, a design review or a redraw, gets a fixed price in writing within 24 hours of your brief, with a money-back guarantee in the contract. Open-ended work is billed by the hour, at a rate agreed before it starts.",
     link: { label: "Get a ballpark for your board", href: "/tools/pcb-design-cost-calculator" },
   },
   {

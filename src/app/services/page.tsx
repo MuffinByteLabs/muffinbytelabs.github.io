@@ -4,7 +4,7 @@ import Reveal from "@/components/pcb/Reveal";
 import ContactCTA from "@/components/pcb/ContactCTA";
 import Icon, { type IconName } from "@/components/ui/Icon";
 import SectionHead from "@/components/ui/SectionHead";
-import { HOURLY_RATE, SERVICES } from "@/components/pcb/pcbData";
+import { SERVICES } from "@/components/pcb/pcbData";
 import { jsonLd, servicesSchema } from "@/lib/schema";
 
 /* ════════════════════════════════════════════════════════════════════════
@@ -19,7 +19,7 @@ import { jsonLd, servicesSchema } from "@/lib/schema";
    ════════════════════════════════════════════════════════════════════════ */
 
 const SVC_TITLE = "PCB Design Services: Layout, Reviews & Fab Files | Ray Malik";
-const SVC_DESCRIPTION = `PCB design services: new boards from idea to fab, pre-fab design reviews, redraws of old designs, bring-up help and Rev-B fixes. ${HOURLY_RATE}/hour or a fixed price.`;
+const SVC_DESCRIPTION = `PCB design services: new boards from idea to fab, pre-fab design reviews, redraws of old designs, bring-up help and Rev-B fixes. Fixed prices, quoted in writing within 24 hours.`;
 
 /* openGraph/twitter spelled out in full — Next does not merge them
    field-by-field with the layout, so leaving them off would share this
@@ -147,7 +147,7 @@ export default function ServicesPage() {
                   Ordered by how little it costs to start. Each one ends in writing &mdash; a
                   findings report or a full manufacturing package &mdash; and the design files are
                   yours, in the EDA tool you use. A defined job gets a fixed price in writing;
-                  open-ended work is {HOURLY_RATE} an hour.
+                  open-ended work is billed by the hour, at a rate agreed up front.
                 </>
               }
             />

@@ -20,13 +20,15 @@ Anything more specific — a board render, a photo, a quote from the client — 
 
 The reviews row under the cards (`REVIEWS` and `UPWORK_STATS` in `pcbData.ts`) is the exception that proves the rule: it quotes reviews the clients themselves posted publicly on the Upwork profile, word for word, with the project named only by its generic title. Update the stats when a new review lands.
 
-## Rate, Upwork and booking
+## Prices, Upwork and booking
 
-The hourly rate (`HOURLY_RATE`) and the Upwork profile (`UPWORK_URL`) are declared once in `pcbData.ts`; the hero, the contact card, the footer, the services page and the structured data (`src/lib/schema.ts`) read them from there. So does the 15-minute call link (`BOOKING_URL`, a Cal.com event), used by the hero, the contact card, the footer, the brief builder, the cost estimator and /llms.txt. Change any of them in one place.
+The site states no hourly rate anywhere: a defined job gets a fixed price, quoted in writing within 24 hours, and open-ended work is billed by the hour at a rate agreed up front. The cost estimator prices its ballpark from a rate kept inside `src/components/tools/cost/costModel.ts` (`PRICE_PER_HOUR`); it shows dollars and working days, never hours beside dollars, so the rate can't be read off the page. The Field Note on design cost quotes the estimator's prices, so the two change together.
+
+The Upwork profile (`UPWORK_URL`) and the 15-minute call link (`BOOKING_URL`, a Cal.com event) are declared once in `pcbData.ts`. The hero, the contact card, the footer, the brief builder, the cost estimator, the structured data (`src/lib/schema.ts`) and /llms.txt read them from there. Change either in one place.
 
 ## Search engines and AI assistants
 
-- **Structured data**: `src/lib/schema.ts` describes the person, the practice and its hourly offer, the services, the two boards, the homepage questions (FAQPage) and the breadcrumbs of every page. Facts only, and the repeated text is read from the same data the pages render.
+- **Structured data**: `src/lib/schema.ts` describes the person, the practice and its offer catalog (no prices), the services, the two boards, the homepage questions (FAQPage) and the breadcrumbs of every page. Facts only, and the repeated text is read from the same data the pages render.
 - **`/llms.txt` and `/llms-full.txt`**: the site as Markdown for AI assistants ([llmstxt.org](https://llmstxt.org)), generated at build time by `src/lib/llms.ts`.
 - **`robots.txt`**: open to every crawler, with the AI crawlers named one by one (`src/app/robots.ts`).
 - **Sitemap dates**: hand-maintained in `src/lib/pageDates.ts`, which the structured data also reads. Bump a date when that page's content changes.

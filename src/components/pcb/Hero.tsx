@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { BOOKING_URL, CONTACT_MAILTO, HOURLY_RATE, UPWORK_URL } from "./pcbData";
+import { BOOKING_URL, CONTACT_MAILTO, UPWORK_URL } from "./pcbData";
 import Icon from "@/components/ui/Icon";
 
 /* ════════════════════════════════════════════════════════════════════════
@@ -14,7 +14,7 @@ import Icon from "@/components/ui/Icon";
    ════════════════════════════════════════════════════════════════════════ */
 
 const PROOF: { value: string; label: string; note: string }[] = [
-  { value: HOURLY_RATE, label: "per hour", note: "or a fixed price, quoted in writing within 24 hours" },
+  { value: "24 h", label: "to a fixed quote", note: "the price in writing, before any work starts" },
   { value: "100%", label: "money-back guarantee", note: "written into every signed contract" },
   { value: "0", label: "DRC / ERC errors at hand-off", note: "every package checked before it leaves" },
   { value: "Any", label: "EDA tool", note: "files delivered in the format your team uses" },

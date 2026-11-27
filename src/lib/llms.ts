@@ -6,7 +6,6 @@ import {
   DELIVERABLE_ZIP,
   DELIVERABLES,
   FAQ,
-  HOURLY_RATE,
   PROJECT_STEPS,
   REPO,
   SERVICES,
@@ -29,11 +28,11 @@ import { MEMORY_MAP_TOOL, TOOLS, TOOLS_HUB } from "@/lib/tools";
    Field Note.
    ════════════════════════════════════════════════════════════════════════ */
 
-const SUMMARY = `Ray Malik is a freelance PCB design engineer working as MuffinByteLabs. He takes a board from an idea to a package a factory can build from (schematic, 2- and 4-layer layout, Gerbers, drill, BOM and pick-and-place) and reviews existing designs before they are ordered. ${HOURLY_RATE} an hour, or a fixed price quoted in writing within 24 hours.`;
+const SUMMARY = `Ray Malik is a freelance PCB design engineer working as MuffinByteLabs. He takes a board from an idea to a package a factory can build from (schematic, 2- and 4-layer layout, Gerbers, drill, BOM and pick-and-place) and reviews existing designs before they are ordered. Each job gets a fixed price, quoted in writing within 24 hours.`;
 
 const FACTS = [
   "Boards: ESP32 and STM32 microcontroller boards, sensor and measurement boards, USB-C power and protection, relay and LED drivers, and isolated industrial I/O (RS-485, CAN).",
-  `Price: ${HOURLY_RATE} an hour for open-ended work. A defined job gets a fixed price in writing within 24 hours, with a money-back guarantee written into the contract.`,
+  "Price: a defined job gets a fixed price in writing within 24 hours, with a money-back guarantee written into the contract. Open-ended work is billed by the hour, at a rate agreed up front.",
   "Files: delivered in the client's own EDA tool. Every manufacturing package passes its DRC and ERC checks with zero errors before it is handed over.",
   "Works remotely with clients anywhere, and signs an NDA before any files are shared when asked.",
   `Hire: email ${CONTACT_EMAIL}, book a 15-minute call at ${BOOKING_URL}, or hire through Upwork at ${UPWORK_URL}`,
