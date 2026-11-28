@@ -25,6 +25,7 @@ export const POSTS: Record<string, () => Promise<{ default: ComponentType }>> = 
   "protecting-the-input": () => import("./protecting-the-input.mdx"),
   "reading-your-fabs-capability-sheet": () => import("./reading-your-fabs-capability-sheet.mdx"),
   "rev-a-notes": () => import("./rev-a-notes.mdx"),
+  "stm32f407-schematic-checklist": () => import("./stm32f407-schematic-checklist.mdx"),
   "trace-width-is-a-thermal-problem": () => import("./trace-width-is-a-thermal-problem.mdx"),
   "usb-c-wont-enumerate": () => import("./usb-c-wont-enumerate.mdx"),
   "what-actually-ships-to-the-fab": () => import("./what-actually-ships-to-the-fab.mdx"),
